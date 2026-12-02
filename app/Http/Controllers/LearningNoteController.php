@@ -12,7 +12,7 @@ class LearningNoteController extends Controller
 {
     public function index(): View
     {
-        $learningNotes = LearningNote::latest()->get();
+        $learningNotes = LearningNote::latest()->paginate(5);
 
         return view('learning-notes.index', compact('learningNotes'));
     }

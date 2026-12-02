@@ -98,6 +98,10 @@
                     </tbody>
                 </table>
             </div>
+
+            <div class="mt-6">
+                {{ $learningNotes->links() }}
+            </div>
         @endif
     </div>
 </x-app-layout>
