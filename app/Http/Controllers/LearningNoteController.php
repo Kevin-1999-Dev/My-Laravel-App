@@ -42,4 +42,12 @@ class LearningNoteController extends Controller
         return redirect()->route('learning-notes.index')
             ->with('status', 'Learning note updated successfully.');
     }
+
+    public function destroy(LearningNote $learningNote): RedirectResponse
+    {
+        $learningNote->delete();
+
+        return redirect()->route('learning-notes.index')
+            ->with('status', 'Learning note deleted successfully.');
+    }
 }
