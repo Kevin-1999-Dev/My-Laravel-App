@@ -33,7 +33,7 @@
                 </p>
             </div>
         @else
-            <div class="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <table class="w-full text-left text-sm">
                     <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                         <tr>
@@ -41,6 +41,7 @@
                             <th scope="col" class="px-6 py-4">Start date</th>
                             <th scope="col" class="px-6 py-4">End date</th>
                             <th scope="col" class="px-6 py-4">Version</th>
+                            <th scope="col" class="px-6 py-4"><span class="sr-only">Actions</span></th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
@@ -61,6 +62,19 @@
                                     <span class="rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                                         v{{ $note->version }}
                                     </span>
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <a
+                                        href="{{ route('learning-notes.edit', $note) }}"
+                                        aria-label="Edit {{ $note->title }}"
+                                        title="Edit note"
+                                        class="inline-flex size-9 items-center justify-center rounded-lg text-slate-500 transition hover:bg-indigo-50 hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:text-slate-400 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-400"
+                                    >
+                                        <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M12 20h9" />
+                                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                                        </svg>
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach
