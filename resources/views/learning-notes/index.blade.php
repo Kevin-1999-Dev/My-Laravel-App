@@ -23,11 +23,7 @@
             </a>
         </header>
 
-        @if (session('status'))
-            <div class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                {{ session('status') }}
-            </div>
-        @endif
+        <x-flash-message />
 
         @if ($learningNotes->isEmpty())
             <div class="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
@@ -37,26 +33,36 @@
                 </p>
             </div>
         @else
-            <ul class="mt-10 grid gap-4 sm:grid-cols-2">
-                @foreach ($learningNotes as $note)
-                    <li class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <div class="flex items-start justify-between gap-3">
-                            <h2 class="text-lg font-semibold">{{ $note->title }}</h2>
-                            <span class="shrink-0 rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
-                                v{{ $note->version }}
-                            </span>
-                        </div>
-
-                        <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                            {{ $note->start_date->format('M d, Y') }} &ndash; {{ $note->end_date->format('M d, Y') }}
-                        </p>
-
-                        <p class="mt-3 line-clamp-3 text-sm text-slate-600 dark:text-slate-300">
-                            {{ $note->description }}
-                        </p>
-                    </li>
-                @endforeach
-            </ul>
+            <div class="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-slate-200 bg-slate-50 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                        <tr>
+                            <th scope="col" class="px-6 py-4">Title</th>
+                            <th scope="col" class="px-6 py-4">Start date</th>
+                            <th scope="col" class="px-6 py-4">End date</th>
+                            <th scope="col" class="px-6 py-4">Version</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                        @foreach ($learningNotes as $note)
+                            <tr class="transition hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                <td class="px-6 py-4 font-medium">{{ $note->title }}</td>
+                                <td class="whitespace-nowrap px-6 py-4 text-slate-600 dark:text-slate-300">
+                                    {{ $note->start_date->format('M d, Y') }}
+                                </td>
+                                <td class="whitespace-nowrap px-6 py-4 text-slate-600 dark:text-slate-300">
+                                    {{ $note->end_date->format('M d, Y') }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    <span class="rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                                        v{{ $note->version }}
+                                    </span>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         @endif
     </div>
 </x-app-layout>
