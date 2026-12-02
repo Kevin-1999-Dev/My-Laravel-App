@@ -46,7 +46,11 @@
                     <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
                         @foreach ($learningNotes as $note)
                             <tr class="transition hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                                <td class="px-6 py-4 font-medium">{{ $note->title }}</td>
+                                <td class="px-6 py-4 font-medium">
+                                    <a href="{{ route('learning-notes.edit', $note) }}" class="text-slate-900 transition hover:text-indigo-600 hover:underline dark:text-slate-100 dark:hover:text-indigo-400">
+                                        {{ $note->title }}
+                                    </a>
+                                </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-slate-600 dark:text-slate-300">
                                     {{ $note->start_date->format('M d, Y') }}
                                 </td>
