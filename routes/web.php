@@ -1,9 +1,11 @@
 <?php
 
+use App\Http\Controllers\LearningNoteController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 
-Route::view('/learning-notes', 'learning-notes.index')->name('learning-notes.index');
+Route::resource('learning-notes', LearningNoteController::class)
+    ->only(['index', 'create', 'store']);
 
 Route::view('/sectors', 'sectors.index')->name('sectors.index');
