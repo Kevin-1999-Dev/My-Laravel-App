@@ -40,6 +40,7 @@
                             <th scope="col" class="px-6 py-4">Title</th>
                             <th scope="col" class="px-6 py-4">Start date</th>
                             <th scope="col" class="px-6 py-4">End date</th>
+                            <th scope="col" class="px-6 py-4">Status</th>
                             <th scope="col" class="px-6 py-4">Version</th>
                             <th scope="col" class="px-6 py-4"><span class="sr-only">Actions</span></th>
                         </tr>
@@ -56,7 +57,18 @@
                                     {{ $note->start_date->format('M d, Y') }}
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-slate-600 dark:text-slate-300">
-                                    {{ $note->end_date->format('M d, Y') }}
+                                    {{ $note->end_date?->format('M d, Y') ?? '—' }}
+                                </td>
+                                <td class="px-6 py-4">
+                                    @if ($note->status === 'done')
+                                        <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
+                                            Done
+                                        </span>
+                                    @else
+                                        <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700 dark:bg-amber-500/15 dark:text-amber-300">
+                                            Pending
+                                        </span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4">
                                     <span class="rounded-full bg-indigo-100 px-2.5 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">

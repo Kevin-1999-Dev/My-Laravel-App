@@ -35,13 +35,14 @@
                 </div>
 
                 <div>
-                    <label for="end_date" class="block text-sm font-semibold">End date</label>
+                    <label for="end_date" class="block text-sm font-semibold">
+                        End date <span class="font-normal text-slate-400 dark:text-slate-500">(optional)</span>
+                    </label>
                     <input
                         id="end_date"
                         name="end_date"
                         type="date"
                         value="{{ old('end_date', $learningNote->end_date?->format('Y-m-d')) }}"
-                        required
                         class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                     >
                     @error('end_date')
@@ -95,6 +96,22 @@
                     <option value="15" @selected(old('version', $learningNote->version) === '15')>15</option>
                 </select>
                 @error('version')
+                    <p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label for="status" class="block text-sm font-semibold">Status</label>
+                <select
+                    id="status"
+                    name="status"
+                    required
+                    class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                >
+                    <option value="pending" @selected(old('status', $learningNote->status) === 'pending')>Pending</option>
+                    <option value="done" @selected(old('status', $learningNote->status) === 'done')>Done</option>
+                </select>
+                @error('status')
                     <p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
                 @enderror
             </div>

@@ -25,10 +25,11 @@ class UpdateLearningNoteRequest extends FormRequest
     {
         return [
             'start_date' => ['required', 'date'],
-            'end_date' => ['required', 'date', 'after_or_equal:start_date'],
+            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'version' => ['required', Rule::in(['13', '14', '15'])],
+            'status' => ['required', Rule::in(['pending', 'done'])],
         ];
     }
 }

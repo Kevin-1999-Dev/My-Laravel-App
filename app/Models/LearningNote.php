@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Fillable(['start_date', 'end_date', 'title', 'description', 'version'])]
+#[Fillable(['start_date', 'end_date', 'title', 'description', 'version', 'status'])]
 class LearningNote extends Model
 {
     use SoftDeletes;
