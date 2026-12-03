@@ -23,14 +23,71 @@
             </a>
         </header>
 
+        <form method="GET" action="{{ route('learning-notes.index') }}" class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div>
+                    <label for="filter-title" class="block text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Title</label>
+                    <input id="filter-title" name="title" type="text" value="{{ $filters['title'] ?? '' }}" placeholder="Search by title..." class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500">
+                </div>
+
+                <div>
+                    <label for="filter-start-date" class="block text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Start date from</label>
+                    <input id="filter-start-date" name="start_date" type="date" value="{{ $filters['start_date'] ?? '' }}" class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                </div>
+
+                <div>
+                    <label for="filter-end-date" class="block text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">End date to</label>
+                    <input id="filter-end-date" name="end_date" type="date" value="{{ $filters['end_date'] ?? '' }}" class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                </div>
+
+                <div>
+                    <label for="filter-version" class="block text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Version</label>
+                    <select id="filter-version" name="version" class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                        <option value="" @selected(empty($filters['version']))>All versions</option>
+                        <option value="13" @selected(($filters['version'] ?? '') === '13')>13</option>
+                        <option value="14" @selected(($filters['version'] ?? '') === '14')>14</option>
+                        <option value="15" @selected(($filters['version'] ?? '') === '15')>15</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filter-status" class="block text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400">Status</label>
+                    <select id="filter-status" name="status" class="mt-2 block w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100">
+                        <option value="" @selected(empty($filters['status']))>All statuses</option>
+                        <option value="pending" @selected(($filters['status'] ?? '') === 'pending')>Pending</option>
+                        <option value="done" @selected(($filters['status'] ?? '') === 'done')>Done</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950">
+                    Apply filters
+                </button>
+
+                @if ($hasFilters)
+                    <a href="{{ route('learning-notes.index') }}" class="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+                        Clear filters
+                    </a>
+                @endif
+            </div>
+        </form>
+
         <x-flash-message />
 
         @if ($learningNotes->isEmpty())
             <div class="mt-10 rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
-                <p class="text-lg font-medium">No notes yet</p>
-                <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                    Click "Create note" to add your first one.
-                </p>
+                @if ($hasFilters)
+                    <p class="text-lg font-medium">No matching notes</p>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                        Try changing or clearing your filters.
+                    </p>
+                @else
+                    <p class="text-lg font-medium">No notes yet</p>
+                    <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">
+                        Click "Create note" to add your first one.
+                    </p>
+                @endif
             </div>
         @else
             <div class="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">

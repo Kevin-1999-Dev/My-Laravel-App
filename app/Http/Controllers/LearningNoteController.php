@@ -7,14 +7,29 @@ use App\Http\Requests\UpdateLearningNoteRequest;
 use App\Models\LearningNote;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class LearningNoteController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        $learningNotes = LearningNote::latest()->paginate(5);
+        $filters = $request->validate([
+            'title' => ['nullable', 'string', 'max:255'],
+            'start_date' => ['nullable', 'date'],
+            'end_date' => ['nullable', 'date'],
+            'version' => ['nullable', Rule::in(['13', '14', '15'])],
+            'status' => ['nullable', Rule::in(['pending', 'done'])],
+        ]);
 
-        return view('learning-notes.index', compact('learningNotes'));
+        $learningNotes = LearningNote::filter($filters)
+            ->latest()
+            ->paginate(5)
+            ->withQueryString();
+
+        $hasFilters = collect($filters)->filter()->isNotEmpty();
+
+        return view('learning-notes.index', compact('learningNotes', 'filters', 'hasFilters'));
     }
 
     public function create(): View
